@@ -29,5 +29,5 @@ jobs:
 
       - name: Run code
         shell: bash
-        run: arkscript --eval '(import std.String) (print (string:toUpper "hello world!"))'
+        run: arkscript --eval '(import std.List) (list:map "hello world!" print)'
 
