@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-latest, macos-14]
-        version: [latest, v4.1.0, v4.5.2]
+        version: [latest, v4.3.0, v4.5.2]
         stdlib_update: [yes, no]
 
     steps:
