@@ -33,7 +33,7 @@ runs:
         GITHUB_TOKEN: ${{ github.token }}
 
     - name: Download latest ArkScript stdlib
-      if: ${{ inputs.stdlib_update }} != 'no'
+      if: ${{ inputs.stdlib_update != 'no' }}
       shell: bash
       run: download-stdlib.sh
       env:
