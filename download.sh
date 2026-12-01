@@ -32,7 +32,7 @@ if [[ $(echo -ne "$API_OUTPUT" | grep "status.*404") != "" ]]; then
   exit 1
 fi
 
-ASSET_PATH=$(echo -ne "$API_OUTPUT" | grep "browser_download_url.*${ASSET}.zip" | cut -d : -f 2,3 | tr -d \" | tr -d " ")
+ASSET_PATH=$(echo -ne "$API_OUTPUT" | grep "browser_download_url.*${ASSET}.zip" | grep -v "sha256" | cut -d : -f 2,3 | tr -d \" | tr -d " ")
 curl -H "Authorization: token $GITHUB_TOKEN" -o output.zip -J -L "$ASSET_PATH"
 
 mkdir -p .arkscript
